@@ -112,6 +112,28 @@
   }
 
   let poskodbaL = Infinity;
+  let bilPriklopljen = false;
+
+  // trenutek priklopa: vtičnica utripne, iz nje prasknejo vijolične iskrice
+  function priklop() {
+    if (brezGibanja) return;
+    vticnica.classList.remove('blisk');
+    void vticnica.offsetWidth; // ponovni zagon animacije
+    vticnica.classList.add('blisk');
+    setTimeout(() => vticnica.classList.remove('blisk'), 900);
+    for (let n = 0; n < 18; n++) {
+      const s = document.createElement('i');
+      s.className = 'iskrica';
+      const kot = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5;
+      const r = 40 + Math.random() * 70;
+      s.style.setProperty('--dx', Math.cos(kot) * r + 'px');
+      s.style.setProperty('--dy', Math.sin(kot) * r + 30 + 'px');
+      s.style.setProperty('--rot', (kot * 180 / Math.PI + 90) + 'deg');
+      s.style.animationDuration = (380 + Math.random() * 380) + 'ms';
+      vticnica.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }
+  }
   let dolzinaFoto = 0;
   const baker = document.getElementById('kabel-baker');
   const zice = document.getElementById('zice');
@@ -209,6 +231,8 @@
     iskrice.vidno(doPoskodbe);
     const priklopljen = L >= dolzina - 1;
     vtic.classList.toggle('vidno', priklopljen);
+    if (priklopljen && !bilPriklopljen) priklop();
+    bilPriklopljen = priklopljen;
     vticnica.classList.toggle('prizgano', priklopljen);
   }
 

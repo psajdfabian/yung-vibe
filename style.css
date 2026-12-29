@@ -471,3 +471,25 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .gumb-mali:hover { color: #fff; border-color: var(--akcent); }
 .gumb-mali:hover::before, .gumb-mali:hover::after { height: 150%; }
 @media (prefers-reduced-motion: reduce) { .gumb-mali::before, .gumb-mali::after { animation: none; } }
+
+/* --- LIVE vtičnica: klikljiva + blisk ob priklopu --- */
+a.vticnica { position: relative; overflow: visible; cursor: pointer; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+a.vticnica:hover { transform: translateY(-2px); color: #fff; border-color: var(--akcent); box-shadow: 0 0 50px rgba(162,89,255,.55), inset 0 0 20px rgba(162,89,255,.3); }
+a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px var(--akcent); }
+.vticnica.blisk { animation: vticnica-blisk .9s ease-out; }
+@keyframes vticnica-blisk {
+  0%   { background: #f1e6ff; box-shadow: 0 0 80px 20px rgba(162,89,255,.9); color: #3b0a7a; }
+  25%  { background: #111; }
+  40%  { background: rgba(162,89,255,.5); box-shadow: 0 0 60px 10px rgba(162,89,255,.7); }
+  100% { background: #111; }
+}
+.iskrica {
+  position: absolute; left: 50%; top: -4px; width: 2px; height: 11px; border-radius: 2px;
+  background: linear-gradient(#fff, #c79bff 40%, rgba(162,89,255,0));
+  box-shadow: 0 0 6px #a259ff; pointer-events: none;
+  transform: translate(-50%, 0) rotate(var(--rot));
+  animation: iskrica-let .6s cubic-bezier(.2,.7,.4,1) forwards;
+}
+@keyframes iskrica-let {
+  to { transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}

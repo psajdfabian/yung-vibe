@@ -205,12 +205,12 @@
     <p class="oznaka">06 / Booking</p>
     <h2>Booking</h2>
     <p>Za nastope, sodelovanja in featuringe.</p>
-    <div class="vticnica" id="vticnica">
+    <a class="vticnica" id="vticnica" href="https://mail.google.com/mail/?view=cm&fs=1&to=vibe.the.real.one@gmail.com&su=Booking%20%E2%80%93%20Yung%20Vibe" target="_blank" rel="noopener" data-booking-mail aria-label="Piši za booking" title="Piši za booking">
       <span class="lucka" id="lucka"></span>
       <span class="napis">LIVE</span>
-    </div>
+    </a>
     <div class="booking-gumbi">
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vibe.the.real.one@gmail.com&su=Booking%20%E2%80%93%20Yung%20Vibe" target="_blank" rel="noopener" class="gumb" id="booking-mail">Piši za booking</a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vibe.the.real.one@gmail.com&su=Booking%20%E2%80%93%20Yung%20Vibe" target="_blank" rel="noopener" class="gumb" id="booking-mail" data-booking-mail>Piši za booking</a>
       <a href="https://www.instagram.com/yungvibemusic" target="_blank" rel="noopener" class="gumb gumb-obris">Instagram DM</a>
     </div>
   </section>
@@ -235,9 +235,10 @@
 <script>
   // telefon: odpri aplikacijo za email; računalnik: Gmail v brskalniku (mailto tam pogosto ne dela)
   if (matchMedia("(pointer: coarse)").matches) {
-    const m = document.getElementById("booking-mail");
-    m.href = "mailto:vibe.the.real.one@gmail.com?subject=Booking%20%E2%80%93%20Yung%20Vibe";
-    m.removeAttribute("target");
+    document.querySelectorAll("[data-booking-mail]").forEach(m => {
+      m.href = "mailto:vibe.the.real.one@gmail.com?subject=Booking%20%E2%80%93%20Yung%20Vibe";
+      m.removeAttribute("target");
+    });
   }
 </script>
 </body>
