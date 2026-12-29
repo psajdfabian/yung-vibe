@@ -428,3 +428,18 @@ body.glasba-igra #kabel-signal {
 .booking-mail { display: inline-block; margin-top: 18px; color: var(--siva); font-size: 15px; border-bottom: 1px solid rgba(162,89,255,.4); }
 .booking-mail:hover { color: var(--akcent); }
 @media (max-width: 760px) { .booking-gumbi { justify-content: flex-start; } }
+
+/* --- mediji --- */
+.mediji { display: grid; gap: 16px; }
+.clanek {
+  display: block; padding: 22px 24px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(162,89,255,.10), rgba(255,255,255,.02));
+  border: 1px solid rgba(162,89,255,.25);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.clanek:hover { transform: translateY(-4px) rotate(-.4deg); border-color: var(--akcent); box-shadow: 0 16px 40px rgba(162,89,255,.2); }
+.clanek-vir { display: flex; align-items: baseline; gap: 10px; font-family: Anton, sans-serif; font-size: 26px; color: var(--akcent); letter-spacing: .02em; }
+.clanek-vir small { font-family: Inter, sans-serif; font-size: 13px; color: var(--siva); letter-spacing: 0; }
+.clanek blockquote { margin: 10px 0 12px; padding: 0; border: 0; background: none; font-size: clamp(20px, 2.2vw, 26px); }
+.clanek-naslov { color: var(--siva); font-size: 14px; }
+.clanek:hover .clanek-naslov { color: var(--tekst); }
