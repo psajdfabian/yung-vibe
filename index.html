@@ -11,7 +11,7 @@
 <meta property="og:title" content="YUNG VIBE – Official Site">
 <meta property="og:description" content="Uradna spletna stran raperja Yung Vibe s Ptuja. Glasba, videospoti, nastopi in booking.">
 <meta property="og:url" content="https://lepotnistudionova.si/">
-<meta property="og:image" content="https://lepotnistudionova.si/img/og.jpg?v=2">
+<meta property="og:image" content="https://lepotnistudionova.si/img/og.jpg?v=1798572912">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="YUNG VIBE – Official Site">
@@ -39,12 +39,11 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=1798572652">
-<link rel="stylesheet" href="predvajalnik.css?v=1798572652">
+<link rel="stylesheet" href="style.css?v=1798572912">
+<link rel="stylesheet" href="predvajalnik.css?v=1798572912">
 </head>
 <body>
 
@@ -134,7 +133,7 @@
   <section class="blok levo" id="glasba">
     <p class="oznaka">02 / Glasba</p>
     <h2>Glasba</h2>
-    <iframe class="spotify" src="https://open.spotify.com/embed/artist/4pnlUhhoZAJl95rIm5hGEj?theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Yung Vibe na Spotifyju"></iframe>
+    <iframe class="spotify" data-src="https://open.spotify.com/embed/artist/4pnlUhhoZAJl95rIm5hGEj?theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Yung Vibe na Spotifyju"></iframe>
     <ul class="seznam diskografija">
       <li><span class="leto">2026</span><span><strong>SPaKA</strong> (feat. MCDM) · singel</span></li>
       <li><span class="leto">2026</span><span><strong>PAPARAZZI</strong> · singel</span></li>
@@ -158,11 +157,11 @@
       <div class="video-okvir"><div id="yt-video"></div></div>
       <div class="video-izbira" role="tablist">
         <button class="video-tab aktiven" data-id="fWkgcfoxlPw" role="tab" aria-selected="true">
-          <img src="https://i.ytimg.com/vi/fWkgcfoxlPw/mqdefault.jpg" alt="">
+          <img src="img/yt-paparazzi.jpg" alt="">
           <span><b>PAPARAZZI</b><small>režija Disloc8</small></span>
         </button>
         <button class="video-tab" data-id="pUhrZVwMl98" role="tab" aria-selected="false">
-          <img src="https://i.ytimg.com/vi/pUhrZVwMl98/mqdefault.jpg" alt="">
+          <img src="img/yt-marihuana.jpg" alt="">
           <span><b>MARIHUANA</b><small>režija Limerence Films</small></span>
         </button>
       </div>
@@ -220,7 +219,7 @@
 </main>
 
 <footer class="noga">
-  <span>© 2026 Yung Vibe</span>
+  <span>© 2026 Yung Vibe · Vse pravice pridržane · <a href="zasebnost.html">Zasebnost</a> · <a href="zasebnost.html#piskotki" data-piskotki>Piškotki</a></span>
   <span class="socials-noga">
     <a href="https://open.spotify.com/artist/4pnlUhhoZAJl95rIm5hGEj" target="_blank" rel="noopener">Spotify</a>
     <a href="https://music.apple.com/si/artist/yung-vibe/1695174776" target="_blank" rel="noopener">Apple Music</a>
@@ -232,10 +231,11 @@
   <span>Izdelal <a href="https://naibafweb.com/" target="_blank" rel="noopener"><b>Naibaf Web Studio</b></a></span>
 </footer>
 
-<script src="kabel.js?v=1798572652"></script>
-<script src="pesmi.js?v=1798572652"></script>
-<script src="predvajalnik.js?v=1798572652"></script>
-<script src="videi.js?v=1798572652"></script>
+<script src="kabel.js?v=1798572912"></script>
+<script src="pesmi.js?v=1798572912"></script>
+<script src="predvajalnik.js?v=1798572912"></script>
+<script src="soglasje.js?v=1798572912"></script>
+<script src="videi.js?v=1798572912"></script>
 <script>
   // telefon: odpri aplikacijo za email; računalnik: Gmail v brskalniku (mailto tam pogosto ne dela)
   if (matchMedia("(pointer: coarse)").matches) {

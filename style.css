@@ -529,3 +529,46 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
 }
 @media (prefers-reduced-motion: reduce) { .hero-ozadje, .hero-ozadje.odpelje { transition: none; } }
 .noga a[href*="naibafweb"] b { font-weight: 800; color: var(--tekst); }
+
+/* =========================================================
+   SOGLASJE ZA PIŠKOTKE + zaklenjene vsebine (Spotify, YouTube)
+   ========================================================= */
+.soglasje {
+  position: fixed; z-index: 60; left: 20px; bottom: 20px; max-width: 440px;
+  padding: 18px 20px; border-radius: 16px;
+  background: rgba(18,14,26,.96); border: 1px solid rgba(162,89,255,.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(162,89,255,.12);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-size: 14px; line-height: 1.55; color: #d9d6e3;
+}
+.soglasje[hidden] { display: none; }
+.soglasje b { color: #fff; }
+.soglasje a { color: var(--akcent); text-decoration: underline; }
+.soglasje-gumbi { display: flex; gap: 10px; margin-top: 14px; }
+.soglasje-gumbi button {
+  flex: 1; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+  font: 700 14px Inter, sans-serif; color: #fff;
+  background: transparent; border: 2px solid var(--akcent);
+}
+.soglasje-gumbi button:hover { background: var(--akcent); }
+@media (max-width: 760px) {
+  .soglasje { left: 8px; right: 8px; bottom: 8px; max-width: none; font-size: 13px; padding: 14px 16px; }
+}
+
+iframe.spotify:not([src]) { display: none; }
+.vsebina-zaklenjena {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; border: 1px solid rgba(162,89,255,.3); border-radius: 12px; cursor: pointer;
+  background: #120e1a center / cover no-repeat; color: #fff; font: inherit; text-align: center; padding: 20px;
+}
+.vsebina-zaklenjena b { font-size: 17px; }
+.vsebina-zaklenjena small { color: #b5b0c4; font-size: 12px; }
+.vz-ikona {
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--akcent); font-size: 22px; box-shadow: 0 0 30px rgba(162,89,255,.6); margin-bottom: 6px;
+  transition: transform .2s;
+}
+.vsebina-zaklenjena:hover .vz-ikona { transform: scale(1.1); }
+.spotify-zaklenjen { height: 352px; margin-bottom: 26px; background-image: radial-gradient(circle at 30% 30%, rgba(162,89,255,.25), transparent 60%); }
+.video-zaklenjen { position: absolute; inset: 0; border-radius: 0; z-index: 2; }
+.video-okvir:has(.video-zaklenjen) .video-zvok { display: none; }
