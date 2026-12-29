@@ -510,3 +510,6 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
   .socials { gap: 12px; flex-wrap: nowrap; }
   .socials a svg { width: 30px; height: 30px; }
 }
+/* SoundCloud logo je ploščat, zato ga povečamo, da je optično enak ostalim */
+.socials a[aria-label="SoundCloud"] svg { transform: scale(1.45); }
+.socials a[aria-label="SoundCloud"] { margin: 0 6px; }
