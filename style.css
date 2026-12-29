@@ -528,6 +528,3 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
   .hero-ozadje.odpelje { transform: translate(200vw, -50%) skewX(14deg); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-ozadje, .hero-ozadje.odpelje { transition: none; } }
-.booking .vticnica { margin: 0 auto 44px; } /* vtičnica nad naslovom: kabel ne seka teksta */
-@media (max-width: 760px) { .booking .vticnica { margin: 0 0 28px; } }
-.booking .booking-gumbi { margin-top: 30px; }
