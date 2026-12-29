@@ -513,3 +513,18 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
 /* SoundCloud logo je ploščat, zato ga povečamo, da je optično enak ostalim */
 .socials a[aria-label="SoundCloud"] svg { transform: scale(1.45); }
 .socials a[aria-label="SoundCloud"] { margin: 0 6px; }
+
+/* --- napis VIBE v ozadju se "odpelje", ko ga 70 % odscrollaš --- */
+.hero-ozadje {
+  transition: transform .9s cubic-bezier(.25,.9,.3,1), -webkit-text-stroke-color .6s; /* nazaj: prileti in zavira */
+  will-change: transform;
+}
+.hero-ozadje.odpelje {
+  transform: translate(-160vw, -50%) skewX(-14deg);
+  -webkit-text-stroke-color: rgba(162,89,255,.45);
+  transition: transform 1.1s cubic-bezier(.55,0,.85,.35), -webkit-text-stroke-color .3s; /* tja: pospešuje */
+}
+@media (max-width: 760px) {
+  .hero-ozadje.odpelje { transform: translate(-200vw, -50%) skewX(-14deg); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-ozadje, .hero-ozadje.odpelje { transition: none; } }
