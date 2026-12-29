@@ -147,7 +147,7 @@ blockquote {
   border-top: 1px solid #1c1c20;
 }
 
-.noga { padding-bottom: 170px; } /* prostor za predvajalnik */
+.noga { padding-bottom: 40px; }
 
 /* ---------- telefon ---------- */
 @media (max-width: 760px) {
@@ -502,7 +502,7 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
   .glava .logo img { height: 36px; width: auto; }
   .hero { padding-top: 78px; }
   .hero-slika .trak { display: none; }
-  .noga { padding-bottom: 100px; }
+  .noga { padding-bottom: 24px; }
   .blok, .blok.desno, .blok.levo { padding: 10vh 0; }
   .booking .pajcevina { opacity: .45; }
 }
@@ -528,4 +528,4 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
   .hero-ozadje.odpelje { transform: translate(200vw, -50%) skewX(14deg); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-ozadje, .hero-ozadje.odpelje { transition: none; } }
-@media (min-width: 761px) { .noga { padding-bottom: 230px; } } /* napis Naibaf ne sme biti pod predvajalnikom */
+.noga a[href*="naibafweb"] b { font-weight: 800; color: var(--tekst); }

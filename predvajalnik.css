@@ -228,3 +228,6 @@
   .pp-cas-zdaj, .pp-cas-skupaj { display: none; }
   .pp-trak { height: 3px; }
 }
+
+/* predvajalnik se dvigne nad nogo, ko ta pride na zaslon */
+.pp { translate: 0 calc(-1 * var(--dvig, 0px)); }
