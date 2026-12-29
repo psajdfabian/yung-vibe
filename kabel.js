@@ -120,18 +120,19 @@
     vticnica.classList.remove('blisk');
     void vticnica.offsetWidth; // ponovni zagon animacije
     vticnica.classList.add('blisk');
-    setTimeout(() => vticnica.classList.remove('blisk'), 900);
-    for (let n = 0; n < 18; n++) {
+    setTimeout(() => vticnica.classList.remove('blisk'), 1400);
+    for (let n = 0; n < 30; n++) {
       const s = document.createElement('i');
       s.className = 'iskrica';
       const kot = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5;
-      const r = 40 + Math.random() * 70;
+      const r = 70 + Math.random() * 110;
       s.style.setProperty('--dx', Math.cos(kot) * r + 'px');
-      s.style.setProperty('--dy', Math.sin(kot) * r + 30 + 'px');
+      s.style.setProperty('--dy', Math.sin(kot) * r + 60 + 'px');
       s.style.setProperty('--rot', (kot * 180 / Math.PI + 90) + 'deg');
-      s.style.animationDuration = (380 + Math.random() * 380) + 'ms';
+      s.style.animationDuration = (900 + Math.random() * 800) + 'ms';
+      s.style.animationDelay = (Math.random() < 0.3 ? 120 + Math.random() * 250 : 0) + 'ms'; // nekaj iskric prasne malo kasneje
       vticnica.appendChild(s);
-      setTimeout(() => s.remove(), 800);
+      setTimeout(() => s.remove(), 2100);
     }
   }
   let dolzinaFoto = 0;
