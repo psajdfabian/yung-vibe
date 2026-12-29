@@ -528,3 +528,4 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
   .hero-ozadje.odpelje { transform: translate(200vw, -50%) skewX(14deg); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-ozadje, .hero-ozadje.odpelje { transition: none; } }
+@media (min-width: 761px) { .noga { padding-bottom: 230px; } } /* napis Naibaf ne sme biti pod predvajalnikom */
