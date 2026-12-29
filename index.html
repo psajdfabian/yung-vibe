@@ -166,10 +166,9 @@
       <span class="napis">LIVE</span>
     </div>
     <div class="booking-gumbi">
-      <a href="mailto:vibe.the.real.one@gmail.com?subject=Booking%20%E2%80%93%20Yung%20Vibe" class="gumb">Piši za booking</a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vibe.the.real.one@gmail.com&su=Booking%20%E2%80%93%20Yung%20Vibe" target="_blank" rel="noopener" class="gumb" id="booking-mail">Piši za booking</a>
       <a href="https://www.instagram.com/yungvibemusic" target="_blank" rel="noopener" class="gumb gumb-obris">Instagram DM</a>
     </div>
-    <a href="mailto:vibe.the.real.one@gmail.com" class="booking-mail">vibe.the.real.one@gmail.com</a>
   </section>
 </main>
 
@@ -189,5 +188,13 @@
 <script src="pesmi.js"></script>
 <script src="predvajalnik.js"></script>
 <script src="videi.js"></script>
+<script>
+  // telefon: odpri aplikacijo za email; računalnik: Gmail v brskalniku (mailto tam pogosto ne dela)
+  if (matchMedia("(pointer: coarse)").matches) {
+    const m = document.getElementById("booking-mail");
+    m.href = "mailto:vibe.the.real.one@gmail.com?subject=Booking%20%E2%80%93%20Yung%20Vibe";
+    m.removeAttribute("target");
+  }
+</script>
 </body>
 </html>
