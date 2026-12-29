@@ -572,3 +572,11 @@ iframe.spotify:not([src]) { display: none; }
 .spotify-zaklenjen { height: 352px; margin-bottom: 26px; background-image: radial-gradient(circle at 30% 30%, rgba(162,89,255,.25), transparent 60%); }
 .video-zaklenjen { position: absolute; inset: 0; border-radius: 0; z-index: 2; }
 .video-okvir:has(.video-zaklenjen) .video-zvok { display: none; }
+
+/* Kazalec miške = mikrofon (samo naprave z miško) */
+@media (pointer: fine) {
+  html, body { cursor: url("img/kurzor-mic.svg") 3 3, auto; }
+  a, button, [role="button"], label, summary, .pp-trak, a.vticnica,
+  html .pp button, html .pp-trak { cursor: url("img/kurzor-mic-klik.svg") 3 3, pointer; }
+  input, textarea { cursor: text; }
+}
