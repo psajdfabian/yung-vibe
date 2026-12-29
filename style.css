@@ -495,3 +495,18 @@ a.vticnica:hover .lucka { background: #fff; box-shadow: 0 0 14px #fff, 0 0 24px 
   70% { opacity: 1; }
   to { transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--rot)) scale(.6); opacity: 0; }
 }
+
+/* --- telefon v2: glava z ozadjem, manj prostora za predvajalnik --- */
+@media (max-width: 760px) {
+  .glava { padding: 10px 18px; background: rgba(10,10,12,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(162,89,255,.14); }
+  .glava .logo img { height: 36px; width: auto; }
+  .hero { padding-top: 78px; }
+  .hero-slika .trak { display: none; }
+  .noga { padding-bottom: 100px; }
+  .blok, .blok.desno, .blok.levo { padding: 10vh 0; }
+  .booking .pajcevina { opacity: .45; }
+}
+@media (max-width: 760px) {
+  .socials { gap: 12px; flex-wrap: nowrap; }
+  .socials a svg { width: 30px; height: 30px; }
+}

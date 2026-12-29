@@ -204,3 +204,27 @@
 @media (prefers-reduced-motion: reduce) {
   .pp-nalepka, .pp-eq i, .pp-play, .pp-namig { animation: none !important; }
 }
+
+/* --- telefon: kompakten trak namesto velike kartice --- */
+@media (max-width: 760px) {
+  .pp { left: 8px; right: 8px; bottom: 8px; }
+  .pp-kartica { border-radius: 16px; }
+  .pp-glavno { align-items: center; padding: 8px 8px 10px; gap: 10px; }
+  .pp-disk { width: 62px; height: 50px; }
+  .pp-ovitek { width: 50px; height: 50px; border-radius: 8px; }
+  .pp-disk > .pp-vinil { width: 46px; height: 46px; top: 2px; left: 8px; }
+  .pp.igra .pp-disk > .pp-vinil { left: 14px; }
+  .pp-rocica { display: none; }
+  .pp-info { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "n g v" "i g v"; align-items: center; column-gap: 4px; }
+  .pp-vrh { display: contents; }
+  .pp-st, .pp-eq { display: none; }
+  .pp-vrh-gumbi { grid-area: v; flex-direction: column; margin: 0; }
+  .pp-vrh-gumbi button { width: 28px; height: 26px; }
+  .pp-naslov { grid-area: n; font-size: 16px; line-height: 1.1; }
+  .pp-izv { grid-area: i; font-size: 12px; }
+  .pp-gumbi { grid-area: g; }
+  .pp-nazaj { display: none; }
+  .pp-cas { position: absolute; left: 14px; right: 14px; bottom: 4px; margin: 0; }
+  .pp-cas-zdaj, .pp-cas-skupaj { display: none; }
+  .pp-trak { height: 3px; }
+}

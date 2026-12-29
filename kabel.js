@@ -62,6 +62,7 @@
     // konec: nad vtičnico
     const v = abs(vticnica);
     const konec = [v.l + v.w / 2, v.t - VTIC_DOLZINA];
+    if (telefon) tocke.push([18, konec[1] - 150]); // ob robu mimo kartic, šele nato k vtičnici
     tocke.push(konec);
 
     // gladke S-krivulje z navpičnimi tangentami
