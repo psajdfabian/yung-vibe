@@ -4,9 +4,13 @@ izdaje:
   - { leto: "2026", naslov: SPaKA, gostje: "feat. MCDM", vrsta: singel, povezava: "" }
   - { leto: "2026", naslov: PAPARAZZI, gostje: "", vrsta: singel, povezava: "" }
   - { leto: "2026", naslov: BEN TEN, gostje: "feat. Ingo", vrsta: singel, povezava: "" }
+  - { leto: "2026", naslov: Tissue, gostje: "Lil Worse feat. Yung Vibe", vrsta: gostovanje, povezava: "https://music.apple.com/si/album/tissue-feat-yung-vibe-single/6787478478" }
+  - { leto: "2026", naslov: BLOW, gostje: "Predsednik feat. Yung Vibe", vrsta: gostovanje, povezava: "https://music.apple.com/si/album/blow-feat-yung-vibe-single/6787596588" }
+  - { leto: "2026", naslov: Priji že domov, gostje: "Predsednik feat. NaykEX, mxksa & Yung Vibe", vrsta: gostovanje, povezava: "https://music.apple.com/si/album/priji-%C5%BEe-domov-feat-naykex-mxksa-yung-vibe-single/6770366826" }
   - { leto: "2025", naslov: King of Teens, gostje: "", vrsta: mixtape, povezava: "" }
   - { leto: "2024", naslov: Počaki Na Mene, gostje: "", vrsta: album, povezava: "" }
-  - { leto: "2024", naslov: "Dark Fantasy, Demi, Fight Club", gostje: "", vrsta: singli, povezava: "" }
+  - { leto: "2024", naslov: "Dark Fantasy, Demi, PARA (Tomek Diss), Void (Want Me Dead), Fight Club", gostje: "", vrsta: singli, povezava: "" }
+  - { leto: "2023", naslov: "Identity Theft, Forget Me (feat. Wxrld), Chasing Jewels, Live Fast Die Yung", gostje: "", vrsta: singli, povezava: "" }
 coverji:
   - { slika: /img/cover-fakja.jpg, opis: Cover Fakja }
   - { slika: /img/cover-king-of-teens-2.jpg, opis: Cover King of Teens 2 }
