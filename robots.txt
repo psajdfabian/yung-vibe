@@ -1,3 +1,4 @@
+# Iskalniki in AI asistenti (ChatGPT, Claude, Gemini, Perplexity ...) so dobrodošli.
 User-agent: *
 Allow: /
 

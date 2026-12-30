@@ -1,0 +1,29 @@
+---
+# Samodejno iz _data (Pages CMS). Ne urejaj ročno.
+---
+# Yung Vibe – raper s Ptuja
+
+> Yung Vibe je slovenski raper s Ptuja. Piše v slovenščini in angleščini; slog: agresivni rap, melodični emo in cloud rap. Uradna spletna stran: https://yungvibe.com/
+
+## Glasba
+{% for a in site.data.albumi.albumi %}- {{ a.naslov | strip }} ({{ a.oznaka | strip }}, {{ a.pesmi | size }} pesmi): {% for p in a.pesmi %}{{ p.naslov | strip }}{% if p.gost and p.gost != "" %} (feat. {{ p.gost | strip }}){% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{% endfor %}
+## Diskografija
+{% for d in site.data.diskografija.izdaje %}- {{ d.leto }}: {{ d.naslov | strip }}{% if d.gostje != "" %} {{ d.gostje | strip }}{% endif %} – {{ d.vrsta | strip }}
+{% endfor %}
+## Nastopi
+{% for n in site.data.nastopi.nastopi %}{% if n.datum != "KMALU" %}- {{ n.datum | strip }}: {{ n.opis | strip }}
+{% endif %}{% endfor %}
+## Mediji o Yung Vibe
+{% for m in site.data.mediji.clanki %}- {{ m.vir | strip }} ({{ m.datum | strip }}): {{ m.naslov | strip }} – {{ m.povezava | strip }}
+{% endfor %}
+## Povezave
+- Spotify: https://open.spotify.com/artist/4pnlUhhoZAJl95rIm5hGEj
+- Apple Music: https://music.apple.com/si/artist/yung-vibe/1695174776
+- YouTube: https://www.youtube.com/@yungvibemusic
+- Instagram: https://www.instagram.com/yungvibemusic
+- TikTok: https://www.tiktok.com/@yungvibemusic
+- SoundCloud: https://soundcloud.com/vibe-403932425
+
+## Booking
+Nastopi, sodelovanja in featuringi: vibe.the.real.one@gmail.com ali DM na Instagramu (@yungvibemusic).

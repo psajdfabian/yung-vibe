@@ -6,39 +6,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YUNG VIBE – Official Site</title>
-<meta name="description" content="Uradna spletna stran raperja Yung Vibe s Ptuja. Glasba, videospoti, nastopi in booking.">
+<title>Yung Vibe – raper s Ptuja | Uradna stran</title>
+<meta name="description" content="Uradna stran raperja Yung Vibe s Ptuja: nov album FAKJA, King of Teens 2, videospoti, nastopi in booking.">
 <link rel="canonical" href="https://yungvibe.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="YUNG VIBE">
-<meta property="og:title" content="YUNG VIBE – Official Site">
-<meta property="og:description" content="Uradna spletna stran raperja Yung Vibe s Ptuja. Glasba, videospoti, nastopi in booking.">
+<meta property="og:site_name" content="Yung Vibe">
+<meta property="og:title" content="Yung Vibe – raper s Ptuja | Uradna stran">
+<meta property="og:description" content="Uradna stran raperja Yung Vibe s Ptuja: nov album FAKJA, King of Teens 2, videospoti, nastopi in booking.">
 <meta property="og:url" content="https://yungvibe.com/">
 <meta property="og:image" content="https://yungvibe.com/img/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YUNG VIBE – Official Site">
+<meta property="og:image:alt" content="Yung Vibe – raper s Ptuja">
 <meta property="og:locale" content="sl_SI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MusicGroup",
-  "name": "Yung Vibe",
-  "url": "https://yungvibe.com/",
-  "image": "https://yungvibe.com/img/yung-vibe-oder.jpg",
-  "logo": "https://yungvibe.com/img/logo-yv-400.png",
-  "genre": ["Hip hop", "Rap", "Cloud rap"],
-  "foundingLocation": { "@type": "Place", "name": "Ptuj, Slovenija" },
-  "email": "vibe.the.real.one@gmail.com",
-  "sameAs": [
-    "https://open.spotify.com/artist/4pnlUhhoZAJl95rIm5hGEj",
-    "https://www.youtube.com/@yungvibemusic",
-    "https://www.instagram.com/yungvibemusic",
-    "https://www.tiktok.com/@yungvibemusic",
-    "https://music.apple.com/si/artist/yung-vibe/1695174776",
-    "https://soundcloud.com/vibe-403932425"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yungvibe.com/#website",
+      "name": "Yung Vibe",
+      "alternateName": ["YUNG VIBE", "yungvibe.com"],
+      "url": "https://yungvibe.com/",
+      "inLanguage": "sl"
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://yungvibe.com/#artist",
+      "name": "Yung Vibe",
+      "description": "Raper s Ptuja (Slovenija). Agresivni rap, melodični emo in cloud rap v slovenščini in angleščini.",
+      "url": "https://yungvibe.com/",
+      "image": "https://yungvibe.com/img/yung-vibe-oder.jpg",
+      "logo": "https://yungvibe.com/img/logo-yv-400.png",
+      "genre": ["Hip hop", "Rap", "Cloud rap"],
+      "foundingLocation": { "@type": "Place", "name": "Ptuj, Slovenija" },
+      "email": "vibe.the.real.one@gmail.com",
+      "album": [{% for a in site.data.albumi.albumi %}
+        { "@type": "MusicAlbum", "name": {{ a.naslov | strip | jsonify }}, "numTracks": {{ a.pesmi | size }}, "byArtist": { "@id": "https://yungvibe.com/#artist" }{% if a.povezava contains "/album/" %}, "url": {{ a.povezava | strip | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],
+      "sameAs": [
+        "https://open.spotify.com/artist/4pnlUhhoZAJl95rIm5hGEj",
+        "https://www.youtube.com/@yungvibemusic",
+        "https://www.instagram.com/yungvibemusic",
+        "https://www.tiktok.com/@yungvibemusic",
+        "https://music.apple.com/si/artist/yung-vibe/1695174776",
+        "https://soundcloud.com/vibe-403932425"
+      ]
+    }
   ]
 }
 </script>

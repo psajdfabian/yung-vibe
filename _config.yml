@@ -5,3 +5,4 @@ kramdown:
 exclude:
   - _tel-test.html
   - README.md
+  - indexnow.js
