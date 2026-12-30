@@ -580,3 +580,29 @@ iframe.spotify:not([src]) { display: none; }
   html .pp button, html .pp-trak { cursor: url("img/kurzor-mic-klik.svg") 3 3, pointer; }
   input, textarea { cursor: text; }
 }
+
+/* Album (FAKJA) */
+.album {
+  display: grid; grid-template-columns: 200px 1fr; gap: 22px 28px; align-items: end;
+  margin: 40px 0 10px; padding: 24px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(162,89,255,.14), rgba(255,255,255,.02) 55%);
+  border: 1px solid rgba(162,89,255,.28);
+  scroll-margin-top: 90px;
+}
+.album-cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.6); transform: rotate(-2deg); }
+.album-oznaka { color: var(--akcent); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.album h3 { font: 400 clamp(56px, 8vw, 96px)/.95 Anton, sans-serif; letter-spacing: .01em; margin: 6px 0 8px; }
+.album-meta { color: var(--siva); font-size: 15px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.album-meta .e { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: var(--siva); color: var(--ozadje); font-size: 11px; font-weight: 800; }
+.album-pesmi { grid-column: 1 / -1; list-style: none; columns: 2; column-gap: 32px; }
+.album-pesmi li { display: flex; gap: 14px; align-items: baseline; padding: 10px 2px; border-bottom: 1px solid #222; break-inside: avoid; }
+.album-pesmi .st { font-family: Anton, sans-serif; color: var(--akcent); min-width: 22px; font-size: 15px; }
+.album-pesmi .pn { flex: 1; font-weight: 600; }
+.album-pesmi em { font-style: normal; font-weight: 400; color: var(--siva); font-size: 14px; }
+.album-pesmi .cas { color: var(--siva); font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .album { grid-template-columns: 1fr; padding: 18px; }
+  .album-cover { max-width: 240px; }
+  .album-pesmi { columns: 1; }
+}
+.album-pesmi em { display: block; margin-top: 1px; }
