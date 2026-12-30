@@ -14,7 +14,7 @@
 <meta property="og:title" content="YUNG VIBE – Official Site">
 <meta property="og:description" content="Uradna spletna stran raperja Yung Vibe s Ptuja. Glasba, videospoti, nastopi in booking.">
 <meta property="og:url" content="https://lepotnistudionova.si/">
-<meta property="og:image" content="https://lepotnistudionova.si/img/og.jpg?v=1798632253">
+<meta property="og:image" content="https://lepotnistudionova.si/img/og.jpg?v=1798635721">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="YUNG VIBE – Official Site">
@@ -45,8 +45,8 @@
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=1798632253">
-<link rel="stylesheet" href="predvajalnik.css?v=1798632253">
+<link rel="stylesheet" href="style.css?v=1798635721">
+<link rel="stylesheet" href="predvajalnik.css?v=1798635721">
 </head>
 <body>
 
@@ -129,7 +129,7 @@
     <h2>{{ v.o_meni_naslov }}</h2>
     {% for o in v.o_meni_odstavki %}<p>{{ o }}</p>
     {% endfor %}<p class="ime"><strong>{{ v.zakaj_naslov }}</strong> {{ v.zakaj }}</p>
-    {% if v.citat != "" %}<blockquote>{{ v.citat }}</blockquote>{% endif %}
+    {% assign _t = v.citat | strip %}{% if _t != "" %}<blockquote>{{ v.citat }}</blockquote>{% endif %}
   </section>
 
   <section class="blok levo" id="glasba">
@@ -140,20 +140,20 @@
     <article class="album" id="{{ a.naslov | slugify }}">
       <img class="album-cover" src="{{ a.cover }}" alt="Cover albuma {{ a.naslov | escape }}" loading="lazy">
       <div class="album-info">
-        {% if a.oznaka %}<p class="album-oznaka">{{ a.oznaka }}</p>{% endif %}
+        {% assign _t = a.oznaka | strip %}{% if _t != "" %}<p class="album-oznaka">{{ a.oznaka }}</p>{% endif %}
         <h3>{{ a.naslov }}</h3>
-        <p class="album-meta">{{ a.pesmi | size }} pesmi{% if a.trajanje != "" %} · {{ a.trajanje }}{% endif %}{% if a.eksplicitno %} · <span class="e" title="Eksplicitna vsebina">E</span>{% endif %}</p>
-        {% if a.opis != "" %}<div class="album-opis">{{ a.opis | markdownify }}</div>{% endif %}
-        {% if a.povezava != "" %}<a class="gumb" href="{{ a.povezava }}" target="_blank" rel="noopener">{{ a.gumb | default: "Poslušaj" }}</a>{% endif %}
+        <p class="album-meta">{{ a.pesmi | size }} pesmi{% assign _t = a.trajanje | strip %}{% if _t != "" %} · {{ a.trajanje }}{% endif %}{% if a.eksplicitno %} · <span class="e" title="Eksplicitna vsebina">E</span>{% endif %}</p>
+        {% assign _t = a.opis | strip %}{% if _t != "" %}<div class="album-opis">{{ a.opis | markdownify }}</div>{% endif %}
+        {% assign _t = a.povezava | strip %}{% if _t != "" %}<a class="gumb" href="{{ a.povezava }}" target="_blank" rel="noopener">{{ a.gumb | default: "Poslušaj" }}</a>{% endif %}
       </div>
       <ol class="album-pesmi">
-        {% for p in a.pesmi %}<li><span class="st">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="pn">{{ p.naslov }}{% if p.gost != "" %} <em>feat. {{ p.gost }}</em>{% endif %}{% if p.opis != "" %}<small class="pesem-opis">{{ p.opis }}</small>{% endif %}</span><span class="cas">{{ p.trajanje }}</span></li>
+        {% for p in a.pesmi %}<li><span class="st">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="pn">{{ p.naslov }}{% assign _t = p.gost | strip %}{% if _t != "" %} <em>feat. {{ p.gost }}</em>{% endif %}{% assign _t = p.opis | strip %}{% if _t != "" %}<small class="pesem-opis">{{ p.opis }}</small>{% endif %}</span><span class="cas">{% assign _t = p.trajanje | append: "" | strip %}{% if _t contains ":" %}{{ _t }}{% elsif _t != "" %}{% assign _s = p.trajanje | round %}{% assign _r = _s | modulo: 60 %}{{ _s | minus: _r | divided_by: 60 }}:{% if _r < 10 %}0{% endif %}{{ _r }}{% endif %}</span></li>
         {% endfor %}
       </ol>
     </article>
     {% endfor %}
     <ul class="seznam diskografija">
-      {% for d in site.data.diskografija.izdaje %}<li><span class="leto">{{ d.leto }}</span><span>{% if d.povezava != "" %}<a href="{{ d.povezava }}"{% unless d.povezava contains "#" %} target="_blank" rel="noopener"{% endunless %}><strong>{{ d.naslov }}</strong></a>{% else %}<strong>{{ d.naslov }}</strong>{% endif %}{% if d.gostje != "" %} ({{ d.gostje }}){% endif %} · {{ d.vrsta }}</span></li>
+      {% for d in site.data.diskografija.izdaje %}<li><span class="leto">{{ d.leto }}</span><span>{% assign _t = d.povezava | strip %}{% if _t != "" %}<a href="{{ d.povezava }}"{% unless d.povezava contains "#" %} target="_blank" rel="noopener"{% endunless %}><strong>{{ d.naslov }}</strong></a>{% else %}<strong>{{ d.naslov }}</strong>{% endif %}{% assign _t = d.gostje | strip %}{% if _t != "" %} ({{ d.gostje }}){% endif %} · {{ d.vrsta }}</span></li>
       {% endfor %}
     </ul>
     <p class="oznaka-mala">Coverji</p>
@@ -198,7 +198,7 @@
     <div class="mediji">
       {% for c in site.data.mediji.clanki %}<a class="clanek" href="{{ c.povezava }}" target="_blank" rel="noopener">
         <span class="clanek-vir">{{ c.vir }} <small>{{ c.datum }}</small></span>
-        {% if c.citat != "" %}<blockquote>{{ c.citat }}</blockquote>{% endif %}
+        {% assign _t = c.citat | strip %}{% if _t != "" %}<blockquote>{{ c.citat }}</blockquote>{% endif %}
         <span class="clanek-naslov">{{ c.naslov }} ↗</span>
       </a>
       {% endfor %}
@@ -234,11 +234,11 @@
   <span>Izdelal <a href="https://naibafweb.com/" target="_blank" rel="noopener"><b>Naibaf Web Studio</b></a></span>
 </footer>
 
-<script src="kabel.js?v=1798632253"></script>
-<script src="pesmi.js?v=1798632253"></script>
-<script src="predvajalnik.js?v=1798632253"></script>
-<script src="soglasje.js?v=1798632253"></script>
-<script src="videi.js?v=1798632253"></script>
+<script src="kabel.js?v=1798635721"></script>
+<script src="pesmi.js?v=1798635721"></script>
+<script src="predvajalnik.js?v=1798635721"></script>
+<script src="soglasje.js?v=1798635721"></script>
+<script src="videi.js?v=1798635721"></script>
 <script>
   // telefon: odpri aplikacijo za email; računalnik: Gmail v brskalniku (mailto tam pogosto ne dela)
   if (matchMedia("(pointer: coarse)").matches) {
