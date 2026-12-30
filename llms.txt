@@ -6,7 +6,7 @@
 > Yung Vibe je slovenski raper s Ptuja. Piše v slovenščini in angleščini; slog: agresivni rap, melodični emo in cloud rap. Uradna spletna stran: https://yungvibe.com/
 
 ## Glasba
-{% for a in site.data.albumi.albumi %}- {{ a.naslov | strip }} ({{ a.oznaka | strip }}, {{ a.pesmi | size }} pesmi): {% for p in a.pesmi %}{{ p.naslov | strip }}{% if p.gost and p.gost != "" %} (feat. {{ p.gost | strip }}){% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{% for a in site.data.albumi.albumi %}- {{ a.naslov | strip }} ({{ a.oznaka | strip }}, {{ a.pesmi | size }} pesmi): {% for p in a.pesmi %}{{ p.naslov | strip }}{% if p.gost and p.gost != "" %} (feat. {{ p.gost | strip }}){% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if a.povezava contains "/album/" %} – {{ a.povezava | strip }}{% endif %}
 {% endfor %}
 ## Diskografija
 {% for d in site.data.diskografija.izdaje %}- {{ d.leto }}: {{ d.naslov | strip }}{% if d.gostje != "" %} {{ d.gostje | strip }}{% endif %} – {{ d.vrsta | strip }}
