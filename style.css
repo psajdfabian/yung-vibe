@@ -606,3 +606,6 @@ iframe.spotify:not([src]) { display: none; }
   .album-pesmi { columns: 1; }
 }
 .album-pesmi em { display: block; margin-top: 1px; }
+.album-opis { color: #cfcfd6; font-size: 15px; line-height: 1.6; margin: -4px 0 16px; max-width: 52ch; }
+.album-opis p + p { margin-top: 8px; }
+.pesem-opis { display: block; color: var(--siva); font-size: 13px; font-weight: 400; margin-top: 2px; }

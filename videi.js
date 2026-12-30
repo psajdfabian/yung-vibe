@@ -16,7 +16,7 @@
   okvir.appendChild(gumb);
 
   // brez soglasja za piškotke: namesto videa slika + gumb, YouTube se naloži šele na klik
-  const slike = { fWkgcfoxlPw: "img/yt-paparazzi.jpg", pUhrZVwMl98: "img/yt-marihuana.jpg" };
+  const slike = {}; tabi.forEach(t => { const i = t.querySelector("img"); if (i) slike[t.dataset.id] = i.getAttribute("src"); });
   const zaklep = document.createElement("button");
   zaklep.type = "button";
   zaklep.className = "vsebina-zaklenjena video-zaklenjen";

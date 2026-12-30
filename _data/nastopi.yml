@@ -1,0 +1,7 @@
+nastopi:
+  - { datum: KMALU, opis: Novi datumi bodo objavljeni na Instagramu., preteklo: false }
+  - { datum: "2026", opis: "Wudisband 3.0 · Cvetličarna, Ljubljana", preteklo: true }
+  - { datum: JESEN 2026, opis: Nastopi v Štuku · Maribor, preteklo: true }
+  - { datum: 6. 6. 2026, opis: "Sobota je! #pridivmesto, koncert v starem mestnem jedru · Ptuj", preteklo: true }
+  - { datum: 4. 10. 2025, opis: "Prvi samostojni koncert, predstavitev mixtapa King of Teens · MKC Stara steklarska, Ptuj", preteklo: true }
+  - { datum: MAJ 2025, opis: Predskupina za Emkeja in Drilla · Ptuj, preteklo: true }

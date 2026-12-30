@@ -1,0 +1,7 @@
+title: Yung Vibe
+markdown: kramdown
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+exclude:
+  - _tel-test.html
+  - README.md

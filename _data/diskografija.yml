@@ -1,0 +1,13 @@
+izdaje:
+  - { leto: "2026", naslov: FAKJA, gostje: "", vrsta: "album, 10 pesmi", povezava: "#fakja" }
+  - { leto: "2026", naslov: King of Teens 2, gostje: "", vrsta: "album, 12 pesmi", povezava: "https://open.spotify.com/album/3xqF1ODgNDzn4sILeVRdlu" }
+  - { leto: "2026", naslov: SPaKA, gostje: "feat. MCDM", vrsta: singel, povezava: "" }
+  - { leto: "2026", naslov: PAPARAZZI, gostje: "", vrsta: singel, povezava: "" }
+  - { leto: "2026", naslov: BEN TEN, gostje: "feat. Ingo", vrsta: singel, povezava: "" }
+  - { leto: "2025", naslov: King of Teens, gostje: "", vrsta: mixtape, povezava: "" }
+  - { leto: "2024", naslov: Počaki Na Mene, gostje: "", vrsta: album, povezava: "" }
+  - { leto: "2024", naslov: "Dark Fantasy, Demi, Fight Club", gostje: "", vrsta: singli, povezava: "" }
+coverji:
+  - { slika: /img/cover-fakja.jpg, opis: Cover Fakja }
+  - { slika: /img/cover-king-of-teens-2.jpg, opis: Cover King of Teens 2 }
+  - { slika: /img/cover-all-flesh-rots.jpg, opis: Cover albuma FAKJA }

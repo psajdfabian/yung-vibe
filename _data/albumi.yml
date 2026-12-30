@@ -1,0 +1,20 @@
+albumi:
+  - naslov: FAKJA
+    oznaka: Nov album · izšel 30. 12. 2026
+    cover: /img/cover-all-flesh-rots.jpg
+    trajanje: 35 min
+    eksplicitno: true
+    povezava: https://open.spotify.com/artist/4pnlUhhoZAJl95rIm5hGEj
+    gumb: Poslušaj FAKJO
+    opis: ""
+    pesmi:
+      - { naslov: Fukni Roke V Zrak, gost: Kai, trajanje: "2:31", opis: "" }
+      - { naslov: Samurai, gost: "", trajanje: "4:17", opis: "" }
+      - { naslov: Deca, gost: "", trajanje: "4:39", opis: "" }
+      - { naslov: Za Budale, gost: "", trajanje: "3:44", opis: "" }
+      - { naslov: Asfalt Sanje, gost: "", trajanje: "2:06", opis: "" }
+      - { naslov: Spaka, gost: "", trajanje: "3:31", opis: "" }
+      - { naslov: Cisterna Govna, gost: Wera Bestrd, trajanje: "4:11", opis: "" }
+      - { naslov: Kama Sutra, gost: "", trajanje: "2:53", opis: "" }
+      - { naslov: AnderGraund, gost: "", trajanje: "3:58", opis: "" }
+      - { naslov: Ne Prijem Nazaj, gost: "", trajanje: "3:25", opis: "" }

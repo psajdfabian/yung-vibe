@@ -1,0 +1,134 @@
+# Urejevalnik za Pages CMS (https://app.pagescms.org)
+# Neo tu ureja besedila in slike. Po »Save« se stran posodobi v ~1 minuti.
+media:
+  input: img
+  output: /img
+
+content:
+  - name: vsebina
+    label: Začetek, O meni, Booking
+    type: file
+    path: _data/vsebina.yml
+    format: yaml
+    fields:
+      - { name: hero_slika, label: Glavna slika (na vrhu), type: image }
+      - { name: hero_slika_opis, label: Opis glavne slike (za slepe in Google), type: string }
+      - name: hero_podnaslov
+        label: Besedilo pod imenom YUNG VIBE
+        type: text
+        description: "Nova vrstica = nova vrsta. **krepko**, [povezava](https://...). Na album na strani pokažeš z #ime-albuma, npr. [FAKJA](#fakja)."
+      - { name: o_meni_naslov, label: O meni – naslov, type: string }
+      - { name: o_meni_odstavki, label: O meni – odstavki, type: text, list: true }
+      - { name: zakaj_naslov, label: Krepki začetek zadnjega odstavka, type: string }
+      - { name: zakaj, label: Zadnji odstavek, type: text }
+      - { name: citat, label: Citat (velik napis), type: string, description: "Pusti prazno, če ga ne želiš." }
+      - { name: galerija_velika, label: Nastopi – velika slika, type: image }
+      - { name: galerija_velika_opis, label: Opis velike slike, type: string }
+      - { name: galerija_mala, label: Nastopi – mala slika, type: image }
+      - { name: galerija_mala_opis, label: Opis male slike, type: string }
+      - { name: booking_besedilo, label: Booking – besedilo, type: string }
+
+  - name: albumi
+    label: Albumi (z opisi in pesmimi)
+    type: file
+    path: _data/albumi.yml
+    format: yaml
+    fields:
+      - name: albumi
+        label: Albumi
+        description: Prvi na seznamu je prikazan najvišje.
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Naslov albuma, type: string, required: true }
+          - { name: oznaka, label: Mali napis nad naslovom, type: string, description: "Npr. Nov album · izšel 30. 12. 2026" }
+          - { name: cover, label: Cover, type: image }
+          - { name: trajanje, label: Dolžina, type: string, description: "Npr. 35 min" }
+          - { name: eksplicitno, label: Eksplicitna vsebina (E), type: boolean }
+          - { name: povezava, label: Povezava (Spotify), type: string }
+          - { name: gumb, label: Napis na gumbu, type: string }
+          - { name: opis, label: Opis albuma, type: text, description: "Lahko več odstavkov (prazna vrstica med njimi). **krepko** dela." }
+          - name: pesmi
+            label: Pesmi
+            type: object
+            list: true
+            fields:
+              - { name: naslov, label: Naslov, type: string, required: true }
+              - { name: gost, label: Gost (feat.), type: string }
+              - { name: trajanje, label: Dolžina, type: string, description: "Npr. 3:31" }
+              - { name: opis, label: Opis pesmi, type: text, description: "Kratko, 1–2 stavka. Prikaže se pod naslovom." }
+
+  - name: diskografija
+    label: Diskografija in coverji
+    type: file
+    path: _data/diskografija.yml
+    format: yaml
+    fields:
+      - name: izdaje
+        label: Diskografija
+        description: Najnovejše na vrh.
+        type: object
+        list: true
+        fields:
+          - { name: leto, label: Leto, type: string }
+          - { name: naslov, label: Naslov, type: string }
+          - { name: gostje, label: Gostje, type: string, description: "Npr. feat. MCDM" }
+          - { name: vrsta, label: Vrsta, type: string, description: "singel / album, 10 pesmi / mixtape" }
+          - { name: povezava, label: Povezava, type: string, description: "Spotify povezava ali #ime-albuma. Lahko prazno." }
+      - name: coverji
+        label: Coverji
+        type: object
+        list: true
+        fields:
+          - { name: slika, label: Slika, type: image }
+          - { name: opis, label: Opis slike, type: string }
+
+  - name: videi
+    label: Videospoti
+    type: file
+    path: _data/videi.yml
+    format: yaml
+    fields:
+      - name: videi
+        label: Videospoti
+        description: Prvi se predvaja samodejno.
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Naslov, type: string }
+          - { name: podnapis, label: Podnapis, type: string, description: "Npr. režija Disloc8" }
+          - { name: youtube_id, label: YouTube ID, type: string, description: "Del povezave za v= (youtube.com/watch?v=fWkgcfoxlPw → fWkgcfoxlPw)." }
+          - { name: slika, label: Sličica, type: image }
+
+  - name: nastopi
+    label: Nastopi
+    type: file
+    path: _data/nastopi.yml
+    format: yaml
+    fields:
+      - name: nastopi
+        label: Nastopi
+        description: Prihajajoči na vrh.
+        type: object
+        list: true
+        fields:
+          - { name: datum, label: Datum, type: string, description: "Npr. 6. 6. 2026 ali KMALU" }
+          - { name: opis, label: Kaj in kje, type: string, description: "Npr. Ime dogodka · Kraj" }
+          - { name: preteklo, label: Že mimo (sivo), type: boolean }
+
+  - name: mediji
+    label: Mediji (članki)
+    type: file
+    path: _data/mediji.yml
+    format: yaml
+    fields:
+      - name: clanki
+        label: Članki
+        type: object
+        list: true
+        fields:
+          - { name: vir, label: Medij, type: string, description: "Npr. Večer" }
+          - { name: datum, label: Datum, type: string }
+          - { name: citat, label: Citat, type: string }
+          - { name: naslov, label: Naslov članka, type: string }
+          - { name: povezava, label: Povezava, type: string }
