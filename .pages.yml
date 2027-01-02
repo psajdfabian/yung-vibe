@@ -27,6 +27,7 @@ content:
       - { name: galerija_mala, label: Nastopi – mala slika, type: image }
       - { name: galerija_mala_opis, label: Opis male slike, type: string }
       - { name: booking_besedilo, label: Booking – besedilo, type: string }
+      - { name: klik_beseda, label: Beseda ob kliku (iz mikrofona), type: string, description: "Beseda, ki ob kliku z miško prileti iz mikrofona. Ob novi izdaji jo zamenjaj. Če je prazno, se vzame ime najnovejšega albuma." }
 
   - name: albumi
     label: Albumi (z opisi in pesmimi)

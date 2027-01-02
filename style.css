@@ -642,3 +642,24 @@ iframe.spotify:not([src]) { display: none; }
 .gumb-eq:hover .eq, .gumb-eq:focus-visible .eq { gap: 0; padding: 0; transition-delay: .32s; }
 .gumb-eq:hover .eq i::before, .gumb-eq:focus-visible .eq i::before { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .eq i::before { animation: none; transform: scaleY(.6); } .eq i { transition-duration: .01s; } }
+
+/* --- klik: beseda prileti iz mikrofona --- */
+.klik-beseda {
+  position: fixed; z-index: 9999; pointer-events: none; user-select: none; white-space: nowrap;
+  font-family: Anton, sans-serif; font-size: 34px; letter-spacing: .04em; line-height: 1;
+  color: #fff; -webkit-text-stroke: 1px var(--akcent);
+  text-shadow: 3px 3px 0 #6d23d6, 0 0 18px rgba(162,89,255,.55);
+  transform-origin: left bottom;
+  animation: klik-beseda 2s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes klik-beseda {
+  0%   { opacity: 0; transform: translate(-6px, 0) rotate(var(--r)) scale(.3); }
+  12%  { opacity: 1; transform: translate(6px, -22px) rotate(var(--r)) scale(1.15); }
+  22%  { transform: translate(10px, -30px) rotate(var(--r)) scale(1); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), -90px) rotate(calc(var(--r) * -1)) scale(.9); filter: blur(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .klik-beseda { animation: klik-beseda-mirno 2s ease forwards; }
+  @keyframes klik-beseda-mirno { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+}
