@@ -609,3 +609,36 @@ iframe.spotify:not([src]) { display: none; }
 .album-opis { color: #cfcfd6; font-size: 15px; line-height: 1.6; margin: -4px 0 16px; max-width: 52ch; }
 .album-opis p + p { margin-top: 8px; }
 .pesem-opis { display: block; color: var(--siva); font-size: 13px; font-weight: 400; margin-top: 2px; }
+
+/* --- Booking gumbi: equalizer — stolpci poskakujejo, ob prehodu glasnost na max --- */
+.gumb-eq { position: relative; isolation: isolate; overflow: hidden; transition: transform .15s, color .2s .12s; }
+.gumb-eq:hover, .gumb-obris.gumb-eq:hover { background: var(--akcent); }
+.gumb-obris.gumb-eq:hover { background: transparent; color: #fff; }
+.gumb.gumb-eq:not(.gumb-obris):hover { color: var(--akcent); }
+.eq { position: absolute; inset: 0; z-index: -1; display: flex; align-items: flex-end; gap: 3px; padding: 0 3px; pointer-events: none; transition: gap .25s ease .05s, padding .25s ease .05s; }
+.eq i {
+  --d: 0; --t: .5s;
+  position: relative; flex: 1; height: 0; border-radius: 3px 3px 0 0; background: #fff;
+  transition: height .42s cubic-bezier(.3,1.5,.5,1) calc(var(--d) * 45ms), border-radius .2s;
+}
+.gumb-obris .eq i { background: var(--akcent); }
+.eq i::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 2px 2px 0 0;
+  background: rgba(255,255,255,.22); transform-origin: bottom;
+  animation: eq-skok var(--t) ease-in-out calc(var(--d) * -.17s) infinite alternate;
+  transition: opacity .2s;
+}
+.gumb-obris .eq i::before { background: rgba(162,89,255,.35); }
+.eq i:nth-child(odd)   { --t: .56s; }
+.eq i:nth-child(3n)    { --t: .41s; }
+.eq i:nth-child(4n+2)  { --t: .72s; }
+.eq i:nth-child(3n+2)  { --d: 2; }
+.eq i:nth-child(4n)    { --d: 4; }
+.eq i:nth-child(5n+1)  { --d: 1; }
+.eq i:nth-child(7n)    { --d: 5; }
+.eq i:nth-child(6n+3)  { --d: 3; }
+@keyframes eq-skok { from { transform: scaleY(.25); } to { transform: scaleY(1.25); } }
+.gumb-eq:hover .eq i, .gumb-eq:focus-visible .eq i { height: 115%; border-radius: 0; }
+.gumb-eq:hover .eq, .gumb-eq:focus-visible .eq { gap: 0; padding: 0; transition-delay: .32s; }
+.gumb-eq:hover .eq i::before, .gumb-eq:focus-visible .eq i::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .eq i::before { animation: none; transform: scaleY(.6); } .eq i { transition-duration: .01s; } }
